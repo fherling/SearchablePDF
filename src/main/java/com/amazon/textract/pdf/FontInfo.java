@@ -5,7 +5,7 @@ package com.amazon.textract.pdf;
  * Using Java 21 record for immutability and automatic equals/hashCode/toString.
  */
 public record FontInfo(
-    int fontSize,
+    float fontSize,
     float textHeight,
     float textWidth
 ) {}

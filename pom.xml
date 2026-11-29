@@ -24,12 +24,6 @@
             <artifactId>textract</artifactId>
             <version>2.46.7</version>
         </dependency>
-        <!-- AWS SDK v2 for S3 -->
-        <dependency>
-            <groupId>software.amazon.awssdk</groupId>
-            <artifactId>s3</artifactId>
-            <version>2.46.7</version>
-        </dependency>
         <!-- https://mvnrepository.com/artifact/org.apache.pdfbox/pdfbox -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>
