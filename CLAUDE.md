@@ -45,7 +45,7 @@ Use modern Java idioms to match the existing code: `var`, `record`s (`TextLine`,
 
 ## Container, CI, security
 
-- Multi-stage Dockerfile: the `maven:3.9.x-eclipse-temurin-25-alpine` builder feeds an `eclipse-temurin:25-jre-alpine` runtime. The runtime only adds `bash`, `inotify-tools` and `file`; keep it minimal. The Dockerfile is the source of truth for the image versions.
+- Multi-stage Dockerfile: the `maven:3.9-eclipse-temurin-26-alpine` builder feeds an `eclipse-temurin:25-jre-alpine` runtime. The builder JDK can be newer than the runtime because `pom.xml` compiles with `<release>25</release>`; raise that only together with the runtime image. The runtime only adds `bash`, `inotify-tools` and `file`; keep it minimal. The Dockerfile is the source of truth for the image versions.
 - The container runs as non-root `ocruser` (UID 1039, group `ocrgroup` GID 65538). Only `/app`, `/ocr-scripts`, `/ocr-input` and `/ocr-output` belong to it. Don't add runtime steps that need root.
 - CI (`.github/workflows/BuildAppAndPublishDockerImage.yml`) runs `mvn verify` and builds `linux/amd64` and `linux/arm64/v8`. On non-PR events it pushes to `ghcr.io/fherling/searchablepdf` and signs with cosign. Dependabot keeps dependencies up to date.
 - `.github/copilot-instructions.md` and `.github/instructions/security.instructions.md` apply here too. The security rules are mandatory when you touch file handling, paths, subprocesses or the Dockerfile:
