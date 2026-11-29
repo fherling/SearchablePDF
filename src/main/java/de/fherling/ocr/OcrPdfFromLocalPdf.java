@@ -16,6 +16,7 @@ import java.nio.ByteBuffer;
 public class OcrPdfFromLocalPdf {
 
     private static final int DPI = 300;
+    private static final float POINTS_PER_INCH = 72f;
     private static final String IMAGE_FORMAT = "jpeg";
     
     private final OcrTextextractor ocrTextextractor = new OcrTextextractor();
@@ -46,8 +47,10 @@ public class OcrPdfFromLocalPdf {
                 // Extract text using OCR
                 var lines = ocrTextextractor.extractText(imageBytes);
 
-                // Add extracted text to PDF page
-                pdfDocument.addPage(image, ImageType.JPEG, lines);
+                // Add extracted text to PDF page, keeping the original page size in points
+                var scale = POINTS_PER_INCH / DPI;
+                pdfDocument.addPage(image, ImageType.JPEG, lines,
+                        image.getWidth() * scale, image.getHeight() * scale);
 
                 System.out.println("Processed page " + (page + 1) + " of " + totalPages);
             }

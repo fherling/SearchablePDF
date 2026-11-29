@@ -68,10 +68,10 @@ chmod 777 /path/to/input /path/to/output
 The Docker image is optimized for minimal size and enhanced security:
 
 - **Multi-stage Build**: Separates build and runtime environments
-- **Build Stage**: Uses `maven:3.9-eclipse-temurin-21-alpine` with pre-installed Maven for efficient builds
+- **Build Stage**: Uses `maven:3.9-eclipse-temurin-25-alpine` with pre-installed Maven for efficient builds
   - Implements dependency caching for faster rebuilds
   - Only build artifacts are copied to runtime stage
-- **Runtime Stage**: Uses minimal `eclipse-temurin:21-jre-alpine` base image
+- **Runtime Stage**: Uses minimal `eclipse-temurin:25-jre-alpine` base image
   - Alpine Linux base (~5MB) instead of full distributions (~100MB+)
   - Only essential runtime dependencies: bash, inotify-tools, file
   - No build tools or package managers in final image
