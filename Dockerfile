@@ -1,6 +1,6 @@
 # Build stage - compile and package the application
 # Using maven image which includes Maven pre-installed, reducing build time and image layers
-FROM maven:3.9-eclipse-temurin-26-alpine AS builder
+FROM maven:3.10.2-eclipse-temurin-27-alpine AS builder
 WORKDIR /build
 
 # Copy Maven files first for better layer caching
